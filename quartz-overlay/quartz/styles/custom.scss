@@ -20,3 +20,180 @@ article :is(pre, .katex, .katex-display, .mermaid) {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+// Give wide content its own scroll area instead of widening the page grid.
+.page > #quartz-body {
+  grid-template-columns: 320px minmax(0, 1fr) 320px;
+
+  > :is(.page-header, .center, .sidebar, footer) {
+    min-inline-size: 0;
+  }
+
+  > :is(.center, footer) {
+    inline-size: 100%;
+  }
+
+  :is(.article-title, .breadcrumbs, .folder-container, .section, .backlinks) {
+    overflow-wrap: anywhere;
+  }
+
+  article :is(pre, .table-container, .katex-display) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  article .katex-display {
+    display: block;
+  }
+
+  article :is(img, video, iframe, code.mermaid > svg) {
+    max-inline-size: 100%;
+  }
+}
+
+.graph > .graph-outer > .global-graph-icon {
+  inline-size: 44px;
+  block-size: 44px;
+  inset-inline: auto 0;
+  margin: 0;
+  padding: 12px;
+}
+
+.global-graph-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: max(12px, env(safe-area-inset-top));
+  inset-inline-end: max(12px, env(safe-area-inset-right), env(safe-area-inset-left));
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  border: 1px solid var(--lightgray);
+  border-radius: 8px;
+  background: var(--light);
+  color: var(--dark);
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.graph :is(.graph-container, .global-graph-container) {
+  block-size: 100%;
+
+  > svg {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
+
+.graph > .global-graph-outer > .global-graph-container {
+  block-size: 80dvh;
+}
+
+@media (800px < width <= 1200px) {
+  .page > #quartz-body {
+    grid-template-columns: clamp(13rem, 26vw, 19rem) minmax(0, 1fr);
+    column-gap: 1rem;
+
+    > .sidebar.left {
+      padding-inline: 0.5rem;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .page > #quartz-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: clamp(12px, 4vw, 24px);
+
+    > .sidebar.left:has(.explorer) {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 4px 8px;
+      padding-block: 6px;
+      border-block-end: 1px solid var(--lightgray);
+
+      > .spacer {
+        display: none;
+      }
+
+      > .page-title {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: clamp(1rem, 4.5vw, 1.5rem);
+        overflow-wrap: anywhere;
+      }
+
+      > .explorer {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      > .flex-component {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+    }
+
+    button:is(.mobile-explorer, .search-button, .darkmode, .readermode) {
+      min-block-size: 44px;
+      min-inline-size: 44px;
+    }
+
+    button:is(.darkmode, .readermode) > svg {
+      inset-inline-start: 12px;
+    }
+
+    .search {
+      max-inline-size: none;
+
+      > .search-button {
+        padding-inline: 0 0.5rem;
+      }
+
+      > .search-container {
+        block-size: 100dvh;
+
+        > .search-space {
+          margin-block-start: max(12px, env(safe-area-inset-top));
+          inline-size: calc(100% - 24px);
+        }
+      }
+    }
+
+    .explorer .explorer-content {
+      inset-inline: 0 auto;
+      inline-size: 100%;
+      padding-block-start: 104px;
+      padding-inline: 12px;
+      overflow-y: auto;
+    }
+  }
+
+  :root[reader-mode="on"] .page > #quartz-body > .sidebar.left {
+    opacity: 1;
+  }
+
+  html[dir="rtl"] .page > #quartz-body {
+    &.lock-scroll > :not(.sidebar.left:has(.explorer)) {
+      transform: translateX(-100dvw);
+    }
+
+    .explorer.collapsed > .explorer-content {
+      transform: translateX(100dvw);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .page > #quartz-body > .sidebar.right {
+    flex-direction: column;
+
+    > * {
+      max-block-size: none;
+    }
+  }
+
+  .graph > .global-graph-outer > .global-graph-container {
+    inline-size: calc(100% - 16px);
+  }
+}

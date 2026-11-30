@@ -30,10 +30,11 @@ export function pageResources(
   const contentIndexPath = joinSegments(baseDir, "static/contentIndex.json")
   const contentIndexScript = `const fetchData = fetch("${contentIndexPath}").then(data => data.json())`
 
+  const assetVersion = process.env.GITHUB_SHA ? `?v=${process.env.GITHUB_SHA}` : ""
   const resources: StaticResources = {
     css: [
       {
-        content: joinSegments(baseDir, "index.css"),
+        content: joinSegments(baseDir, `index.css${assetVersion}`),
       },
       ...staticResources.css,
     ],
@@ -55,10 +56,7 @@ export function pageResources(
   }
 
   resources.js.push({
-    src: joinSegments(
-      baseDir,
-      process.env.GITHUB_SHA ? `postscript.js?v=${process.env.GITHUB_SHA}` : "postscript.js",
-    ),
+    src: joinSegments(baseDir, `postscript.js${assetVersion}`),
     loadTime: "afterDOMReady",
     moduleType: "module",
     contentType: "external",

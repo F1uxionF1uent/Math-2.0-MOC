@@ -352,6 +352,12 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
     }
   }
 
+  for (const container of containers) {
+    const close = container.querySelector<HTMLButtonElement>(".global-graph-close")
+    close?.addEventListener("click", hideGlobalGraph)
+    window.addCleanup(() => close?.removeEventListener("click", hideGlobalGraph))
+  }
+
   const containerIcons = document.getElementsByClassName("global-graph-icon")
   Array.from(containerIcons).forEach((icon) => {
     icon.addEventListener("click", renderGlobalGraph)
