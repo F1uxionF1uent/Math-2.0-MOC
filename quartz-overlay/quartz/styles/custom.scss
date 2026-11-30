@@ -197,3 +197,7 @@ article :is(pre, .katex, .katex-display, .mermaid) {
     inline-size: calc(100% - 16px);
   }
 }
+
+html[lang="fa"] article ol {
+  list-style-type: persian;
+}

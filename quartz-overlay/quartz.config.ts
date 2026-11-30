@@ -1,4 +1,5 @@
 import { QuartzConfig } from "./quartz/cfg"
+import { PersianTypography } from "./quartz/plugins/transformers/persianTypography"
 import * as Plugin from "./quartz/plugins"
 
 /**
@@ -68,15 +69,18 @@ const config: QuartzConfig = {
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
-      Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
+      PersianTypography(),
+      Plugin.Description(),
     ],
     filters: [],
     emitters: [
       Plugin.AliasRedirects(),
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
-      Plugin.FolderPage(),
+      Plugin.FolderPage({
+        sort: (a, b) => (a.slug ?? "").localeCompare(b.slug ?? "", "fa", { numeric: true }),
+      }),
       Plugin.TagPage(),
       Plugin.ContentIndex({
         enableSiteMap: true,
