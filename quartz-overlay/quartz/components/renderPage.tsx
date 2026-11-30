@@ -55,7 +55,10 @@ export function pageResources(
   }
 
   resources.js.push({
-    src: joinSegments(baseDir, "postscript.js"),
+    src: joinSegments(
+      baseDir,
+      process.env.GITHUB_SHA ? `postscript.js?v=${process.env.GITHUB_SHA}` : "postscript.js",
+    ),
     loadTime: "afterDOMReady",
     moduleType: "module",
     contentType: "external",
@@ -259,7 +262,9 @@ export function renderPage(
 
   const title = componentData.fileData.frontmatter?.title
   const inferredLanguage = title
-    ? (/\p{Script=Arabic}/u.test(title) ? "fa" : "en")
+    ? /\p{Script=Arabic}/u.test(title)
+      ? "fa"
+      : "en"
     : cfg.locale.split("-")[0]
   const lang = componentData.fileData.frontmatter?.lang ?? inferredLanguage
   const direction = /^(fa|ar|he|ur)(-|$)/i.test(lang) ? "rtl" : "ltr"
