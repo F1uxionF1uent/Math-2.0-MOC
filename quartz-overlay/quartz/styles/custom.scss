@@ -292,9 +292,9 @@ li.section-li > .section {
 
 .article-neighbors {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-between;
-  gap: .25rem 1.5rem;
+  gap: .65rem;
   margin-block: 1.25rem;
 
   > a.internal {
@@ -307,7 +307,8 @@ li.section-li > .section {
     border: 0;
     text-decoration: underline;
     text-underline-offset: .2em;
-    overflow-wrap: anywhere;
+    max-inline-size: calc(50% - .325rem);
+    &:only-child { max-inline-size: 100%; }
   }
 
   > a[rel="next"] {
@@ -316,4 +317,11 @@ li.section-li > .section {
   }
 
   span { flex: none; }
+
+  bdi {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }

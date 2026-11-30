@@ -40,6 +40,7 @@ export default function ArticleNavigation(position: "top" | "bottom"): QuartzCom
               rel={relation}
               href={resolveRelative(slug, page.slug as FullSlug)}
               aria-label={`${label}، ${title}`}
+              title={title}
             >
               <span aria-hidden="true">{arrow}</span>
               <bdi>{title}</bdi>
