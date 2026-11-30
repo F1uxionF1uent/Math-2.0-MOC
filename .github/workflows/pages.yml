@@ -28,6 +28,11 @@ jobs:
         working-directory: .quartz-build
       - run: npx quartz build
         working-directory: .quartz-build
+      - name: Verify site output
+        working-directory: .quartz-build
+        run: |
+          test -s public/index.html
+          node -e 'const pages = require("./public/static/contentIndex.json"); if (Object.keys(pages).length < 310) process.exit(1)'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .quartz-build/public
