@@ -79,6 +79,7 @@ const config: QuartzConfig = {
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
       Plugin.FolderPage({
+        beforeBody: [],
         sort: (a, b) => (a.slug ?? "").localeCompare(b.slug ?? "", "fa", { numeric: true }),
       }),
       Plugin.TagPage(),

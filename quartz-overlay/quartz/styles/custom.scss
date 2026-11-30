@@ -237,3 +237,51 @@ article img[src*="illustrations/"] {
 article img[src*="illustrations/"][src$=".svg"] {
   max-inline-size: 34rem;
 }
+
+.folder-directory {
+  margin-block: clamp(1.75rem, 6vw, 4.5rem) 2rem;
+  text-align: start;
+
+  .directory-up { color: var(--secondary); font-size: .85rem; }
+  h1 { margin: 1rem 0 .2rem; font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.55; }
+  .directory-english { text-align: right; font-size: .9rem; margin: 0; color: var(--darkgray); }
+  .directory-count { margin: 1.5rem 0 .4rem; font-size: .84rem; }
+  .directory-entries { padding: 0; margin: 0; list-style: none; border-block-start: 1px solid var(--lightgray); }
+  .directory-link {
+    display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 1rem; gap: .65rem;
+    align-items: center; min-block-size: 52px; padding: .25rem .35rem; border-block-end: 1px solid var(--lightgray);
+    color: var(--dark); background: transparent; border-radius: 0; font-weight: 500;
+  }
+  .directory-link:is(:hover,:focus-visible) { background: var(--highlight); }
+  .directory-sequence { color: var(--secondary); background: var(--highlight); border-radius: .4rem; text-align: center; font-size: .85rem; }
+  .directory-name { line-height: 1.7; }
+  .directory-arrow { text-align: center; direction: ltr; color: var(--secondary); font-size: 1.3rem; }
+}
+.drawer-heading { display: none; }
+.explorer .folder-container {
+  .branch-toggle {
+    order: 2; margin-inline-start: auto; flex: none; cursor: pointer; border: 0;
+    color: var(--secondary); background: transparent; width: 32px; height: 32px;
+    display: grid; place-items: center;
+    .folder-icon { margin: 0; }
+  }
+  > div { flex: 1; min-width: 0; }
+  .folder-title { display: flex; gap: .5rem; align-items: baseline; text-align: start; line-height: 1.6; color: var(--dark); font-weight: 500; }
+}
+.explorer .tree-sequence { color: var(--secondary); font-size: .8rem; min-inline-size: 1.6rem; flex: none; text-align: center; }
+.explorer .folder-outer > ul { margin: 0; padding: 0; margin-inline-start: .8rem; padding-inline-start: .6rem; border: none; border-inline-start: 1px solid var(--lightgray); }
+html[dir="rtl"] .explorer li:has(> .folder-outer:not(.open)) > .folder-container .folder-icon { transform: rotate(90deg); }
+@media (max-width: 800px) {
+  .page > #quartz-body .explorer .explorer-content {
+    position: fixed; inset: 0; width: 100%; padding: 0 1rem 1rem; height: 100dvh;
+    display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain;
+  }
+  .drawer-heading { display: flex; align-items: center; min-height: 60px; flex: none; padding-inline-start: 3.5rem; font-weight: 650; }
+  .explorer:not(.collapsed) .mobile-explorer { position: fixed; top: 8px; inset-inline-start: 1rem; }
+  .explorer:not(.collapsed) .mobile-explorer svg { display: none; }
+  .explorer:not(.collapsed) .mobile-explorer::after { content: "×"; color: var(--dark); font-size: 1.6rem; margin: auto; }
+  .explorer .explorer-content ul.explorer-ul { flex: 1; min-height: 0; max-height: none; overflow-y: auto; mask-image: none; }
+  .explorer .explorer-ul > li > .folder-container { border-block-start: 1px solid var(--lightgray); }
+  .explorer .folder-container .branch-toggle { width: 44px; height: 44px; }
+  .explorer .folder-container a.folder-title, .explorer .explorer-ul li > a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding-block: .15rem; }
+}
