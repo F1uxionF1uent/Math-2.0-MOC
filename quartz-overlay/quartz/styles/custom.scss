@@ -225,19 +225,6 @@ article.counting-board .table-container > table {
   }
 }
 
-article img[src*="illustrations/"] {
-  display: block;
-  inline-size: 100%;
-  max-inline-size: 46rem;
-  block-size: auto;
-  margin: 1.25rem auto 0;
-  border-radius: 0.7rem;
-}
-
-article img[src*="illustrations/"][src$=".svg"] {
-  max-inline-size: 34rem;
-}
-
 .folder-directory {
   margin-block: clamp(1.75rem, 6vw, 4.5rem) 2rem;
   text-align: start;
