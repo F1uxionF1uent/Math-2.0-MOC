@@ -267,3 +267,44 @@ html[dir="rtl"] blockquote:not(.callout) {
 html[dir="rtl"] .callout.is-collapsed > .callout-title > .fold-callout-icon {
   transform: rotateZ(90deg);
 }
+
+.directory-entries details {
+  > summary {
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+  }
+
+  &[open] > summary .directory-arrow { transform: rotate(-90deg); }
+  > .directory-entries { margin-inline-start: .75rem; border-inline-start: 1px solid var(--lightgray); }
+}
+
+.explorer .folder-container .folder-button {
+  inline-size: 100%;
+  text-align: start;
+  min-block-size: 44px;
+}
+
+li.section-li > .section {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.article-neighbors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .6rem;
+  margin-block: 1.25rem;
+
+  a {
+    display: grid;
+    align-content: start;
+    gap: .2rem;
+    padding: .65rem .85rem;
+    border: 1px solid var(--lightgray);
+    border-radius: .5rem;
+    overflow-wrap: anywhere;
+  }
+
+  span { font-size: .8rem; color: var(--darkgray); }
+}

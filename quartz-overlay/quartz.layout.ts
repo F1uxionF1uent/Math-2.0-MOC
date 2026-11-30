@@ -1,7 +1,9 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
+import ArticleNavigation from "./quartz/components/ArticleNavigation"
 import * as Component from "./quartz/components"
 
 const curriculumExplorer = Component.Explorer({
+  folderClickBehavior: "collapse",
   sortFn: (a, b) => a.slugSegment.localeCompare(b.slugSegment, "fa", { numeric: true }),
 })
 
@@ -9,7 +11,7 @@ const curriculumExplorer = Component.Explorer({
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [],
+  afterBody: [ArticleNavigation("bottom")],
   footer: Component.Footer({
     links: {
       GitHub: "https://github.com/F1uxionF1uent/Math-2.0-MOC",
@@ -25,7 +27,7 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (page) => page.fileData.slug !== "index",
     }),
     Component.ArticleTitle(),
-    Component.ContentMeta(),
+    ArticleNavigation("top"),
     Component.TagList(),
   ],
   left: [
@@ -52,7 +54,7 @@ export const defaultContentPageLayout: PageLayout = {
 
 // components for pages that display lists of pages  (e.g. tags or folders)
 export const defaultListPageLayout: PageLayout = {
-  beforeBody: [Component.Breadcrumbs({ showCurrentPage: false }), Component.ArticleTitle(), Component.ContentMeta()],
+  beforeBody: [Component.Breadcrumbs({ showCurrentPage: false }), Component.ArticleTitle()],
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),

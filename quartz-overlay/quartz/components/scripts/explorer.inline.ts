@@ -50,7 +50,9 @@ function toggleFolder(evt: MouseEvent) {
   // Collapse folder container
   const isCollapsed = !childFolderContainer.classList.contains("open")
   setFolderState(childFolderContainer, isCollapsed)
-  folderContainer.querySelector(".branch-toggle")?.setAttribute("aria-expanded", String(!isCollapsed))
+  for (const button of folderContainer.querySelectorAll(".branch-toggle, .folder-button")) {
+    button.setAttribute("aria-expanded", String(!isCollapsed))
+  }
 
   const currentFolderState = currentExplorerState.find(
     (item) => item.path === folderContainer.dataset.folderpath,
@@ -150,6 +152,8 @@ function createFolderNode(
   const toggle = folderContainer.querySelector<HTMLButtonElement>(".branch-toggle")!
   toggle.setAttribute("aria-label", "زیرشاخه‌های " + navigationLabel(node.displayName).primary)
   toggle.setAttribute("aria-expanded", String(folderOuter.classList.contains("open")))
+
+  titleContainer.querySelector(".folder-button")?.setAttribute("aria-expanded", String(folderOuter.classList.contains("open")))
 
   for (const child of node.children) {
     const childNode = child.isFolder
