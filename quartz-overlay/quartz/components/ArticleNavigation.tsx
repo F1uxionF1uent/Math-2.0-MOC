@@ -18,14 +18,35 @@ export default function ArticleNavigation(position: "top" | "bottom"): QuartzCom
     const next = ordered[index + 1]
     if (!previous && !next) return null
 
-    return <nav class={`article-neighbors article-neighbors-${position}`}
-      aria-label={position === "top" ? "مقاله‌های مجاور، بالای متن" : "مقاله‌های مجاور، پایین متن"}>
-      {previous && <a class="internal" rel="prev" href={resolveRelative(slug, previous.slug as FullSlug)}>
-        <span>مقالهٔ قبلی</span><bdi>{navigationLabel(previous.frontmatter?.title ?? previous.slug!).primary}</bdi>
-      </a>}
-      {next && <a class="internal" rel="next" href={resolveRelative(slug, next.slug as FullSlug)}>
-        <span>مقالهٔ بعدی</span><bdi>{navigationLabel(next.frontmatter?.title ?? next.slug!).primary}</bdi>
-      </a>}
-    </nav>
+    const neighbors = [
+      { page: previous, relation: "prev", label: "صفحهٔ قبل", arrow: "→" },
+      { page: next, relation: "next", label: "صفحهٔ بعد", arrow: "←" },
+    ]
+
+    return (
+      <nav
+        class={`article-neighbors article-neighbors-${position}`}
+        dir="rtl"
+        aria-label={position === "top" ? "مقاله‌های مجاور، بالای متن" : "مقاله‌های مجاور، پایین متن"}
+      >
+        {neighbors.map(({ page, relation, label, arrow }) => {
+          if (!page?.slug) return null
+          const title = navigationLabel(page.frontmatter?.title ?? page.slug).primary
+
+          return (
+            <a
+              key={relation}
+              class="internal"
+              rel={relation}
+              href={resolveRelative(slug, page.slug as FullSlug)}
+              aria-label={`${label}، ${title}`}
+            >
+              <span aria-hidden="true">{arrow}</span>
+              <bdi>{title}</bdi>
+            </a>
+          )
+        })}
+      </nav>
+    )
   }
 }

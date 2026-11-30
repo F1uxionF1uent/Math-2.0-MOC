@@ -291,20 +291,29 @@ li.section-li > .section {
 }
 
 .article-neighbors {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: .6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1.5rem;
   margin-block: 1.25rem;
 
-  a {
-    display: grid;
-    align-content: start;
-    gap: .2rem;
-    padding: .65rem .85rem;
-    border: 1px solid var(--lightgray);
-    border-radius: .5rem;
+  > a.internal {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .45em;
+    min-inline-size: 0;
+    padding: .15em 0;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: .2em;
     overflow-wrap: anywhere;
   }
 
-  span { font-size: .8rem; color: var(--darkgray); }
+  > a[rel="next"] {
+    flex-direction: row-reverse;
+    margin-inline-start: auto;
+  }
+
+  span { flex: none; }
 }
