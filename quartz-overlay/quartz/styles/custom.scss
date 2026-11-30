@@ -201,3 +201,26 @@ article :is(pre, .katex, .katex-display, .mermaid) {
 html[lang="fa"] article ol {
   list-style-type: persian;
 }
+
+
+// Keep all sixteen puzzle squares in view together on a phone.
+article.counting-board .table-container > table {
+  inline-size: min(100%, 28rem);
+  table-layout: fixed;
+  margin: 1rem auto;
+  padding: 0;
+
+  :is(th, td) {
+    min-width: 0;
+    padding: 0.3rem 0.15rem;
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.5;
+    border: 1px solid var(--lightgray);
+  }
+
+  tbody td:not(:first-child) {
+    font-size: 1.3rem;
+    block-size: 2rem;
+  }
+}
