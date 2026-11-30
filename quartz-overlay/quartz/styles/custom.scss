@@ -285,3 +285,16 @@ html[dir="rtl"] .explorer li:has(> .folder-outer:not(.open)) > .folder-container
   .explorer .folder-container .branch-toggle { width: 44px; height: 44px; }
   .explorer .folder-container a.folder-title, .explorer .explorer-ul li > a { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding-block: .15rem; }
 }
+
+.breadcrumb-element {
+  min-inline-size: 0;
+  gap: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+html[dir="rtl"] blockquote:not(.callout) {
+  border-left: 0;
+  padding-left: 0;
+  border-inline-start: 3px solid var(--secondary);
+  padding-inline-start: 1rem;
+}
