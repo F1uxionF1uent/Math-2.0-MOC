@@ -3,6 +3,12 @@ import { Root } from "hast"
 import { QuartzTransformerPlugin } from "../types"
 import { persianNumbers } from "../../util/persianNumbers"
 
+function latinNumbers(text: string): string {
+  return text
+    .replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15))
+    .replace(/(?<=\d)٫(?=\d)/g, ".")
+}
+
 export const PersianTypography: QuartzTransformerPlugin = () => ({
   name: "PersianTypography",
   htmlPlugins() {
@@ -17,7 +23,7 @@ export const PersianTypography: QuartzTransformerPlugin = () => ({
           if (["pre", "code", "svg", "math", "script", "style", "kbd"].includes(node.tagName)
             || String(classes).includes("katex") || node.properties.lang === "en") return SKIP
         }
-        if (node.type === "text") node.value = persianNumbers(node.value)
+        if (node.type === "text") node.value = latinNumbers(node.value)
       })
     }]
   },
