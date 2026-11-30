@@ -9,7 +9,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Math 2.0 — نقشهٔ دانش",
+    pageTitle: "ویکی یادگیری ریاضی",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,

@@ -1,5 +1,5 @@
 ---
-title: "کتاب‌شناسی تحلیلی و آرشیو منابع (Bibliography)"
+title: "کتاب‌ها و دوره‌های ریاضی"
 english: "Analytical Bibliography & Resource Archive"
 cluster: "00 — مرکز و ناوبری"
 week: "مرجع کل دوره"
@@ -10,9 +10,7 @@ tags:
 status: complete
 ---
 
-# کتاب‌شناسی تحلیلی و آرشیو منابع (Bibliography)
-
-تمامی منابع اصلی، کتاب‌ها، مقالات بنیادین و آزمایشگاه‌های عملی برنامه درسی ۲۴ هفته‌ای به تفکیک ۴ ترم:
+منابع را بر اساس موضوع پیدا کن. اگر تازه شروع کرده‌ای، ابتدا یک منبع مقدماتی را همراه با حل تمرین بخوان.
 
 ## ترم ۱ — آگاهی، تاریخ، منطق و بنیادها (هفته‌های ۱ تا ۶)
 1. **Stanislas Dehaene** — *The Number Sense: How the Mind Creates Mathematics* (فصول ۱ و ۲: Subitizing و ANS).
