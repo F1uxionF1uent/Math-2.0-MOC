@@ -179,7 +179,7 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     .append("g")
     .selectAll<SVGAElement, NodeData>("a")
     .data(graphData.nodes)
-    .join("a")
+    .join((enter) => enter.append<SVGAElement>("a"))
     .attr("href", (node) => resolveRelative(fullSlug, node.id))
     .attr("aria-label", (node) => node.text)
   vertices
