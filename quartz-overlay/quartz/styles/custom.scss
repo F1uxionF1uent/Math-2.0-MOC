@@ -1,0 +1,22 @@
+@use "./base.scss";
+
+// put your custom CSS here!
+
+@font-face {
+  font-family: Estedad;
+  src: url("./static/Estedad.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+article :is(p, li, h1, h2, h3, h4, h5, h6, th, td),
+.article-title,
+.search-result {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+article :is(pre, .katex, .katex-display, .mermaid) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
