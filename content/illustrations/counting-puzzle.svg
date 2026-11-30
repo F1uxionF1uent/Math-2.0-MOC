@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="224" viewBox="0 0 320 224">
+  <rect width="320" height="224" fill="black"/>
+  <g fill="none" stroke="#fff" stroke-width="1.5">
+    <path d="M72 24h176v176H72z M116 24v176 M160 24v176 M204 24v176 M72 68h176 M72 112h176 M72 156h176"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="138" cy="46" r="6"/>
+    <circle cx="182" cy="46" r="6"/>
+    <circle cx="226" cy="46" r="6"/>
+    <circle cx="138" cy="90" r="6"/>
+    <circle cx="182" cy="90" r="6"/>
+    <circle cx="226" cy="90" r="6"/>
+    <circle cx="138" cy="134" r="6"/>
+    <circle cx="182" cy="134" r="6"/>
+    <circle cx="226" cy="134" r="6"/>
+  </g>
+  <g fill="none" stroke-width="2">
+    <circle cx="94" cy="46" r="6" stroke="#FC6255"/>
+    <circle cx="94" cy="90" r="6" stroke="#FC6255"/>
+    <circle cx="94" cy="134" r="6" stroke="#FC6255"/>
+    <circle cx="138" cy="178" r="6" stroke="#58C4DD"/>
+    <circle cx="182" cy="178" r="6" stroke="#58C4DD"/>
+    <circle cx="226" cy="178" r="6" stroke="#58C4DD"/>
+  </g>
+  <text x="94" y="185" fill="#fff" font-family="sans-serif" font-size="22" text-anchor="middle">؟</text>
+</svg>

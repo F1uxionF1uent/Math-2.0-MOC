@@ -203,28 +203,6 @@ html[lang="fa"] article ol {
 }
 
 
-// Keep all sixteen puzzle squares in view together on a phone.
-article.counting-board .table-container > table {
-  inline-size: min(100%, 28rem);
-  table-layout: fixed;
-  margin: 1rem auto;
-  padding: 0;
-
-  :is(th, td) {
-    min-width: 0;
-    padding: 0.3rem 0.15rem;
-    text-align: center;
-    vertical-align: middle;
-    line-height: 1.5;
-    border: 1px solid var(--lightgray);
-  }
-
-  tbody td:not(:first-child) {
-    font-size: 1.3rem;
-    block-size: 2rem;
-  }
-}
-
 .folder-directory {
   margin-block: clamp(1.75rem, 6vw, 4.5rem) 2rem;
   text-align: start;
@@ -284,4 +262,8 @@ html[dir="rtl"] blockquote:not(.callout) {
   padding-left: 0;
   border-inline-start: 3px solid var(--secondary);
   padding-inline-start: 1rem;
+}
+
+html[dir="rtl"] .callout.is-collapsed > .callout-title > .fold-callout-icon {
+  transform: rotateZ(90deg);
 }
