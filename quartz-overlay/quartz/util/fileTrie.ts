@@ -1,3 +1,4 @@
+import { topicNames } from "./course"
 import { persianNumbers } from "./persianNumbers"
 import { ContentDetails } from "../plugins/emitters/contentIndex"
 import { FullSlug, joinSegments } from "./path"
@@ -6,20 +7,6 @@ interface FileTrieData {
   slug: string
   title: string
   filePath: string
-}
-
-const topicNames: Record<string, string> = {
-  "00": "راهنما و منابع",
-  "00B": "ریاضیات پایه",
-  "01": "تاریخ و شناخت ریاضی",
-  "02": "منطق و مبانی ریاضی",
-  "03": "شاخه‌های ریاضیات",
-  "04": "اعداد اول و فرضیهٔ ریمان",
-  "05": "فلسفهٔ ریاضی و هوش مصنوعی",
-  "06": "صوری‌سازی و Lean",
-  "07": "جست‌وجوی ماشینی برهان",
-  "08": "روش‌های پژوهش ریاضی",
-  "09": "پیوند میان شاخه‌ها",
 }
 
 export class FileTrieNode<T extends FileTrieData = ContentDetails> {
@@ -44,7 +31,6 @@ export class FileTrieNode<T extends FileTrieData = ContentDetails> {
 
   get displayName(): string {
     if (this.isFolder && this.slugSegments.length === 1) {
-      if (this.slugSegment === "روایت") return "درس‌های تصویری"
       const code = this.slugSegment.split("---", 1)[0]
       if (topicNames[code]) return persianNumbers(`${code} - ${topicNames[code]}`)
     }

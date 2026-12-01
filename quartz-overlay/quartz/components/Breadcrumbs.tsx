@@ -56,7 +56,13 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
     const pathNodes = trie.ancestryChain(slugParts)
 
     if (!pathNodes) {
-      return null
+      const slug = fileData.slug!
+      return <nav class="breadcrumb-container" dir="rtl" aria-label="مسیر صفحه">
+        <a class="internal" href={resolveRelative(slug, "index" as FullSlug)}>خانه</a>
+        {slug.startsWith("tags/") && slug !== "tags/index" && <>
+          <span aria-hidden="true">‹</span><a class="internal" href={resolveRelative(slug, "tags/index" as FullSlug)}>برچسب‌ها</a>
+        </>}
+      </nav>
     }
 
     const lang = fileData.frontmatter?.lang ?? (/\p{Script=Arabic}/u.test(fileData.frontmatter?.title ?? "") ? "fa" : "en")
@@ -83,7 +89,7 @@ export default ((opts?: Partial<BreadcrumbOptions>) => {
       <nav class={classNames(displayClass, "breadcrumb-container")} aria-label={persian ? "مسیر صفحه" : "Breadcrumbs"}>
         {crumbs.map((crumb, index) => (
           <div class="breadcrumb-element">
-            <a href={crumb.path}><bdi>{crumb.displayName}</bdi></a>
+            <a class="internal" href={crumb.path}><bdi>{crumb.displayName}</bdi></a>
             {index !== crumbs.length - 1 && <span aria-hidden="true">{persian ? "‹" : options.spacerSymbol}</span>}
           </div>
         ))}

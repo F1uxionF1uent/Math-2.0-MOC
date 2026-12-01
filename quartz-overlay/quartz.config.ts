@@ -1,3 +1,4 @@
+import { AtlasContent } from "./quartz/plugins/transformers/atlasContent"
 import { QuartzConfig } from "./quartz/cfg"
 import { PersianTypography } from "./quartz/plugins/transformers/persianTypography"
 import * as Plugin from "./quartz/plugins"
@@ -9,7 +10,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "ویکی یادگیری ریاضی",
+    pageTitle: "اطلس Math 2.0",
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
@@ -70,6 +71,7 @@ const config: QuartzConfig = {
       Plugin.TableOfContents(),
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Latex({ renderEngine: "katex" }),
+      AtlasContent(),
       PersianTypography(),
       Plugin.Description(),
     ],
@@ -79,10 +81,9 @@ const config: QuartzConfig = {
       Plugin.ComponentResources(),
       Plugin.ContentPage(),
       Plugin.FolderPage({
-        beforeBody: [],
         sort: (a, b) => (a.slug ?? "").localeCompare(b.slug ?? "", "fa", { numeric: true }),
       }),
-      Plugin.TagPage(),
+      Plugin.TagPage({ sort: (a, b) => (a.slug ?? "").localeCompare(b.slug ?? "", "fa", { numeric: true }) }),
       Plugin.ContentIndex({
         enableSiteMap: true,
         enableRSS: true,

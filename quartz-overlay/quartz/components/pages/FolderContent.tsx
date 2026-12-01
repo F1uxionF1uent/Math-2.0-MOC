@@ -14,7 +14,6 @@ export default ((opts?: { sort?: SortFn; showSubfolders?: boolean; showFolderCou
     const trie = ctx.trie ??= trieFromAllFiles(allFiles)
     const folder = trie.findNode(slug.split("/"))
     if (!folder) return null
-    const heading = navigationLabel(folder.displayName)
     type DirectoryNode = typeof folder
     const compare = opts?.sort
     const children = (parent: DirectoryNode) => parent.children
@@ -40,9 +39,6 @@ export default ((opts?: { sort?: SortFn; showSubfolders?: boolean; showFolderCou
       })}</ul>
     }
     return <section class="folder-directory popover-hint">
-      <a class="directory-up internal" href="../">↑ یک سطح بالاتر</a>
-      <h1 dir="auto">{heading.primary}</h1>
-      {heading.english && <p class="directory-english" lang="en" dir="ltr">{heading.english}</p>}
       {(tree as Root).children.length > 0 && <article>{htmlToJsx(fileData.filePath!, tree)}</article>}
       {opts?.showFolderCount !== false && <p class="directory-count">{pages.length.toLocaleString("fa-IR")} مدخل</p>}
       {renderEntries(pages)}

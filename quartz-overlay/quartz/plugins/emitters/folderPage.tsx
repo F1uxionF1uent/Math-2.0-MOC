@@ -19,7 +19,8 @@ import { defaultListPageLayout, sharedPageComponents } from "../../../quartz.lay
 import { FolderContent } from "../../components"
 import { write } from "./helpers"
 import { i18n, TRANSLATIONS } from "../../i18n"
-import { BuildCtx } from "../../util/ctx"
+import { BuildCtx, trieFromAllFiles } from "../../util/ctx"
+import { navigationLabel } from "../../util/navigationLabel"
 import { StaticResources } from "../../util/resources"
 interface FolderPageOptions extends FullPageLayout {
   sort?: (f1: QuartzPluginData, f2: QuartzPluginData) => number
@@ -38,6 +39,9 @@ async function* processFolderInfo(
   ][]) {
     const slug = joinSegments(folder, "index") as FullSlug
     const [tree, file] = folderContent
+    const trie = ctx.trie ??= trieFromAllFiles(allFiles)
+    const node = trie.findNode(slug.split("/"))
+    if (node && file.data.frontmatter) file.data.frontmatter.title = navigationLabel(node.displayName).primary
     const cfg = ctx.cfg.configuration
     const externalResources = pageResources(pathToRoot(slug), resources)
     const componentData: QuartzComponentProps = {

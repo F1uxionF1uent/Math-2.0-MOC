@@ -26,13 +26,12 @@ jobs:
           cache-dependency-path: .quartz-build/package-lock.json
       - run: npm ci
         working-directory: .quartz-build
+      - run: npx tsc --noEmit
+        working-directory: .quartz-build
       - run: npx quartz build
         working-directory: .quartz-build
-      - name: Verify site output
-        working-directory: .quartz-build
-        run: |
-          test -s public/index.html
-          node -e 'const pages = require("./public/static/contentIndex.json"); if (Object.keys(pages).length < 310) process.exit(1)'
+      - name: Check all pages and build developer reading path
+        run: node scripts/review-site.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .quartz-build/public

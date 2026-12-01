@@ -56,6 +56,12 @@ status: complete
 35. **Kevin Buzzard** (ICM 2022) — *What is the point of computers?* و پروژه Xena / Natural Number Game.
 36. **Vladimir Voevodsky** (2014) — *The Origins and Motivations of Univalent Foundations*.
 
+## کارگاه اثبات صوری
+
+- برای نوشتن نخستین برهان، فصل «گزاره‌ها و برهان‌ها» را در [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) بخوان. نوعِ عبارتی را که به Lean می‌دهی کنار صورت نوشتاری قضیه بنویس.
+- فصل «Basics» از [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/) تمرین محاسبه و بازنویسی دارد. یکی از زنجیره‌های تساوی را خودت کامل کن.
+- در [مرجع mathlib](https://leanprover-community.github.io/mathlib4_docs/) نام یک لمِ همان تمرین را پیدا کن و فرض‌هایش را با فرض‌های مسئله مقایسه کن.
+
 ## پیوندهای مرتبط
 
 - [[00 - نقشه اصلی (Math 2.0 Master MOC)]]

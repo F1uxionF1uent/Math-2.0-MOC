@@ -1,3 +1,4 @@
+import { navigationLabel } from "../../util/navigationLabel"
 import { visit, SKIP } from "unist-util-visit"
 import { Root } from "hast"
 import { QuartzTransformerPlugin } from "../types"
@@ -15,7 +16,7 @@ export const PersianTypography: QuartzTransformerPlugin = () => ({
     return [() => (tree: Root, file) => {
       const meta = file.data.frontmatter
       if (meta?.lang && !meta.lang.startsWith("fa")) return
-      if (meta?.title) meta.title = persianNumbers(meta.title)
+      if (meta?.title) meta.title = persianNumbers(navigationLabel(meta.title).primary)
       for (const item of file.data.toc ?? []) item.text = persianNumbers(item.text)
       visit(tree, (node) => {
         if (node.type === "element") {

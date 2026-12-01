@@ -325,3 +325,61 @@ li.section-li > .section {
     white-space: nowrap;
   }
 }
+
+.article-neighbors {
+  align-items: center;
+  padding-block: .4rem;
+  border-block: 1px solid var(--lightgray);
+  > a.internal {
+    align-items: center;
+    min-block-size: 44px;
+    text-decoration: none;
+  }
+  > a.internal:is(:hover, :focus-visible) bdi { text-decoration: underline; }
+  .neighbor-action { display: inline-flex; align-items: center; gap: .25rem; font-size: .82rem; font-weight: 650; white-space: nowrap; }
+  i { font-style: normal; }
+  bdi { font-weight: 450; }
+}
+.course-prerequisites, .map-branch, .review-inventory, .review-fallback {
+  margin-block: .6rem;
+  border-block-end: 1px solid var(--lightgray);
+  > summary { min-block-size: 44px; padding-block: .55rem; box-sizing: border-box; cursor: pointer; color: var(--secondary); }
+}
+.map-branch > .map-branch { margin-inline-start: 1rem; }
+.folder-directory { margin-block-start: .75rem; }
+.lesson-figure {
+  margin: 1.4rem 0;
+  img { display: block; margin: 0 auto; max-inline-size: 100%; border-radius: .45rem; }
+  figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.8; color: var(--darkgray); text-align: center; }
+}
+.review-workbench {
+  min-inline-size: 0;
+  .review-progress { margin-block: .5rem 1.5rem; }
+  progress { inline-size: 100%; block-size: .45rem; accent-color: var(--secondary); }
+  .review-pickers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: .75rem; }
+  label { display: block; font-size: .92rem; }
+  select, textarea, button { box-sizing: border-box; font: inherit; color: var(--dark); background: var(--light); border: 1px solid var(--gray); border-radius: .4rem; }
+  select, textarea { display: block; inline-size: 100%; margin-block: .35rem; padding: .5rem; }
+  textarea { resize: vertical; }
+  button, select, .review-open { min-block-size: 44px; }
+  button { cursor: pointer; padding: .45rem .85rem; }
+  button:disabled { opacity: .45; cursor: default; }
+  button[data-pass] { background: var(--secondary); color: var(--light); border-color: var(--secondary); }
+  fieldset { border: 1px solid var(--lightgray); border-radius: .4rem; margin: 1rem 0; padding: .5rem .8rem; min-inline-size: 0; }
+  fieldset label { display: flex; gap: .55rem; align-items: baseline; line-height: 1.8; padding-block: .3rem; }
+  input { accent-color: var(--secondary); flex: none; }
+  .review-commands { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block-start: .8rem; }
+  .review-paging { justify-content: space-between; border-block-start: 1px solid var(--lightgray); padding-block-start: .8rem; }
+  .review-inventory ol { padding-inline-start: 1.5rem; }
+  .review-inventory li { margin-block: .45rem; overflow-wrap: anywhere; }
+  .review-fallback ol { line-height: 2; }
+  :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+  @media (max-width: 600px) { .review-pickers { grid-template-columns: minmax(0, 1fr); } }
+}
+
+.course-position {
+  margin-block: .55rem 0;
+  color: var(--darkgray);
+  font-size: .82rem;
+}
+.course-position + .article-neighbors { margin-block-start: .5rem; }
