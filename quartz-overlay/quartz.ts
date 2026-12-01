@@ -7,6 +7,7 @@ import Breadcrumbs from "./quartz/components/Breadcrumbs"
 import Footer from "./quartz/components/Footer"
 import FolderContent from "./quartz/components/pages/FolderContent"
 import FolderTitle from "./quartz/components/FolderTitle"
+import Graph from "./quartz/components/Graph"
 import { AtlasContent } from "./quartz/plugins/transformers/atlasContent"
 import { PersianTypography } from "./quartz/plugins/transformers/persianTypography"
 
@@ -18,6 +19,7 @@ for (const page of config.plugins.pageTypes ?? []) {
 const base = (await loadQuartzLayout()).defaults
 export const layout = await loadQuartzLayout({
   defaults: {
+    right: [Graph(), ...base.right ?? []],
     left: [...base.left ?? [], Explorer({ folderClickBehavior: "collapse", filterFn: n => !["tags", "review"].includes(n.slugSegment) })],
     beforeBody: [Breadcrumbs({ showCurrentPage: false }), ...base.beforeBody ?? []],
     afterBody: [ReviewPanel],

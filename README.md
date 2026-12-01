@@ -12,7 +12,7 @@
 
 ~~~sh
 bash tooling/quartz/stage-workspace.sh
-(cd .quartz-build && npm ci && npx tsc --noEmit && npx quartz build)
+(cd .quartz-build && npm ci && npm ci --prefix quartz/components/atlas-graph && npx tsc --noEmit && npx quartz build)
 node tooling/quartz/verify-publication.mjs
 ~~~
 

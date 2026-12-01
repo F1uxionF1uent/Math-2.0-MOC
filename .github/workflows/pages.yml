@@ -26,6 +26,8 @@ jobs:
           cache-dependency-path: .quartz-build/package-lock.json
       - run: npm ci
         working-directory: .quartz-build
+      - run: npm ci --prefix quartz/components/atlas-graph
+        working-directory: .quartz-build
       - run: npx tsc --noEmit
         working-directory: .quartz-build
       - run: npx quartz build

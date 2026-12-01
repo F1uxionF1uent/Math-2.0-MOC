@@ -95,11 +95,6 @@ plugins:
   enabled: true
 - source: '@quartz-community/tag-page'
   enabled: true
-- source: '@quartz-community/graph'
-  enabled: true
-  layout:
-    position: right
-    priority: 10
 - source: '@quartz-community/search'
   enabled: true
   layout:
