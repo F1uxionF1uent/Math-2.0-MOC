@@ -5,7 +5,7 @@ import { createHash } from "node:crypto"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 
-const repo = fileURLToPath(new URL("../", import.meta.url))
+const repo = fileURLToPath(new URL("../../", import.meta.url))
 const build = path.join(repo, ".quartz-build")
 const out = path.join(build, "public")
 const require = createRequire(path.join(build, "package.json"))
@@ -22,6 +22,7 @@ function files(dir, relative = "") {
 }
 const contents = JSON.parse(read(path.join(out, "static/contentIndex.json")))
 const outputs = new Set(files(out))
+outputs.add("static/source-mirror.json")
 const sources = files(path.join(repo, "content")).filter(p => p.endsWith(".md"))
 const sourceNames = new Map(Object.entries(contents).map(([slug, p]) => [path.basename(p.filePath, ".md"), slug]))
 const templates = files(path.join(repo, "quartz-overlay")).filter(f => /\.(ts|tsx|scss)$/.test(f))
@@ -89,6 +90,7 @@ const outcomes = {
 }
 const course = []
 const entries = []
+const sourceMirror = []
 const inventory = new Map()
 const anchors = new Map()
 const links = []
@@ -142,6 +144,16 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   const source = contents[slug]
   const sourceText = source ? read(path.join(repo, "content", source.filePath)) : ""
   const nodes = [...walk(parse(read(path.join(out, file))))]
+  if (source) {
+    const sourcePath = "content/" + source.filePath
+    const encodedPath = sourcePath.split("/").map(encodeURIComponent).join("/")
+    const revision = process.env.GITHUB_SHA || "main"
+    const sourceUrl = `https://github.com/F1uxionF1uent/Math-2.0-MOC/blob/${revision}/${encodedPath}`
+    const link = nodes.find(n => has(n, "page-source"))
+    check(link && attr(link, "href") === sourceUrl, "Invalid source link: " + file)
+    sourceMirror.push({ sourcePath, sourceUrl, pageUrl: new URL(pathFor(slug), base).href,
+      sha256: digest(sourceText) })
+  }
   const canonical = nodes.find(n => n.tagName === "link" && attr(n, "rel") === "canonical")
   const redirect = nodes.some(n => n.tagName === "meta" && attr(n, "http-equiv").toLowerCase() === "refresh")
   const head = nodes.filter(n => n.tagName === "h1")
@@ -273,6 +285,10 @@ for (let i = 0; i < course.length; i++) {
   }
 }
 for (const [p, req] of prerequisitePairs) check(ranks.get(req) < ranks.get(p), "Out-of-order prerequisite: " + p + " <- " + req)
+const mirroredSources = new Set(sourceMirror.map(({ sourcePath }) => sourcePath))
+check(sourceMirror.length === sources.length && mirroredSources.size === sources.length &&
+  sources.every(source => mirroredSources.has("content/" + source)),
+  "Expected one published page for every Markdown source")
 const indexedSources = new Set(Object.values(contents).map(x => x.filePath))
 for (const s of sources) check(indexedSources.has(s), "Source missing from search: " + s)
 const courseSources = sources.filter(s => s !== "review.md" && !s.startsWith("طراحی-و-توسعه/"))
@@ -294,6 +310,8 @@ const order = [...groups.keys()]
 entries.sort((a,b) => order.indexOf(a.group) - order.indexOf(b.group) || a.ordinal - b.ordinal || a.path.localeCompare(b.path, "fa", {numeric:true}))
 fs.mkdirSync(path.join(out, "static/review"), { recursive: true })
 for (const [id, blocks] of inventory) writeJSON("review/" + id + ".json", blocks)
+writeJSON("source-mirror.json", { revision: process.env.GITHUB_SHA || null,
+  pages: sourceMirror.sort((a, b) => a.sourcePath.localeCompare(b.sourcePath, "fa")) })
 writeJSON("review-index.json", { pages: entries, groups: [...groups.values()], criteria })
 console.log(JSON.stringify({ html: entries.length, course: course.length, roles: Object.fromEntries(
   [...new Set(entries.map(e => e.role))].map(r => [r, entries.filter(e => e.role === r).length])), ...counts }, null, 2))

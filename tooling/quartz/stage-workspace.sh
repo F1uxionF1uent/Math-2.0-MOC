@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 quartz_commit=d25a6eabf96751ffca56f8a8139272def7a65041
 work_dir=$(mktemp -d .quartz-build.XXXXXX)
 trap 'rm -rf -- "$work_dir"' EXIT

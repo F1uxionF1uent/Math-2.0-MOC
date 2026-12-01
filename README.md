@@ -4,14 +4,16 @@
 
 - [اطلس Math 2.0](https://f1uxionf1uent.github.io/Math-2.0-MOC/)
 - [خط مطالعهٔ توسعه‌دهنده](https://f1uxionf1uent.github.io/Math-2.0-MOC/review)
+- [معماری و همگامی ویکی با مخزن](content/طراحی-و-توسعه/architecture.md)
+- [نمایهٔ تطابق فایل‌های محتوا و صفحه‌های سایت](https://f1uxionf1uent.github.io/Math-2.0-MOC/static/source-mirror.json)
 - [راهنمای بازبینی و نگهداری ترتیب](docs/editorial-review.md)
 
 یادداشت‌های Obsidian در پوشهٔ «content» و قالب مشترک Quartz 4 و قلم استعداد در «quartz-overlay» قرار دارند. از ریشهٔ یک کپی تازه، با نسخهٔ Node مشخص‌شده در «.node-version» اجرا کن.
 
 ~~~sh
-bash scripts/prepare-quartz.sh
+bash tooling/quartz/stage-workspace.sh
 (cd .quartz-build && npm ci && npx tsc --noEmit && npx quartz build)
-node scripts/review-site.mjs
+node tooling/quartz/verify-publication.mjs
 ~~~
 
 GitHub Actions پس از وارسی خروجی، پوشهٔ «.quartz-build/public» را روی GitHub Pages منتشر می‌کند.
