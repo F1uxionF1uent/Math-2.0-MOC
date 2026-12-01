@@ -155,6 +155,7 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   else if (slug === "review") { role = id = "review" }
   else if (slug.startsWith("tags/")) { role = id = "tag" }
   else if (slug.endsWith("/index")) { role = id = "folder" }
+  else if (slug.startsWith("طراحی-و-توسعه/")) { role = id = "documentation" }
   else if (slug === "index") { role = id = "home" }
   else {
     id = slug.split("---", 1)[0]
@@ -235,6 +236,9 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
     } else if (role === "tag") {
       const rows = nodes.filter(n => n.tagName === "h2" || n.tagName === "h3")
       blocks = rows.map(n => ["مدخل برچسب", "", attr(n, "id"), plain(n)])
+    } else if (role === "documentation") {
+      check(source && article && plain(article), "Missing documentation body: " + file)
+      blocks = inspectArticle(article)
     } else if (role === "review") {
       blocks = [...inspectArticle(article), ["دفتر بازبینی", "", "", "پیشرفت، انتخاب صفحه، اجزای صفحه و ثبت نتیجه"]]
     } else { blocks = [["بازیابی مسیر", "", "", "بازگشت از صفحهٔ پیدا‌نشده به خانه"]] }
@@ -271,7 +275,8 @@ for (let i = 0; i < course.length; i++) {
 for (const [p, req] of prerequisitePairs) check(ranks.get(req) < ranks.get(p), "Out-of-order prerequisite: " + p + " <- " + req)
 const indexedSources = new Set(Object.values(contents).map(x => x.filePath))
 for (const s of sources) check(indexedSources.has(s), "Source missing from search: " + s)
-check(course.length + 1 === sources.length && !!contents.review, "Course must include every source except the review tool")
+const courseSources = sources.filter(s => s !== "review.md" && !s.startsWith("طراحی-و-توسعه/"))
+check(course.length === courseSources.length && !!contents.review, "Course must include every curriculum source")
 check(!Object.keys(contents).some(s => s.startsWith("روایت/")), "Retired narrative returned to search")
 check(new Set(entries.map(e => e.id)).size === entries.length, "Duplicate review ID")
 if (errors.length) {
@@ -283,6 +288,7 @@ group("folder", "فهرست پوشه‌ها", "مسیر ورود و بازگشت
 group("tag", "نمایهٔ برچسب‌ها", "ببین برچسب چگونه چند صفحهٔ مرتبط را از شاخه‌های گوناگون گرد هم می‌آورد.")
 group("redirect", "نشانی‌های پیشین", "یک نشانک قدیمی باید خواننده را به درس جایگزین آن برساند.")
 group("error", "بازیابی از نشانی اشتباه", "خواننده باید از یک نشانی ناموجود به خانهٔ اطلس برگردد.")
+group("documentation", "طراحی و توسعه", "خوانایی سند، درستی پیوندها و ارتباط آن با ویکی را بررسی کن.")
 group("review", "دفتر بازبینی", "ثبت نتیجه، نگهداری پیشرفت و دسترسی به شواهد همین نسخه را امتحان کن.")
 const order = [...groups.keys()]
 entries.sort((a,b) => order.indexOf(a.group) - order.indexOf(b.group) || a.ordinal - b.ordinal || a.path.localeCompare(b.path, "fa", {numeric:true}))
