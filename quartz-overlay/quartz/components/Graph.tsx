@@ -68,7 +68,7 @@ export default ((opts?: Partial<GraphOptions>) => {
         <h3>{i18n(cfg.locale).components.graph.title}</h3>
         <div class="graph-outer">
           <div class="graph-container" data-cfg={JSON.stringify(localGraph)}></div>
-          <button class="global-graph-icon" aria-label="Global Graph">
+          <button class="global-graph-icon" aria-label={cfg.locale === "fa-IR" ? "گراف همهٔ موضوع‌ها" : "Global graph"}>
             <svg
               version="1.1"
               xmlns="http://www.w3.org/2000/svg"
@@ -96,7 +96,7 @@ export default ((opts?: Partial<GraphOptions>) => {
           </button>
         </div>
         <div class="global-graph-outer">
-          <button type="button" class="global-graph-close" aria-label="بستن گراف / Close graph">
+          <button type="button" class="global-graph-close" aria-label={cfg.locale === "fa-IR" ? "بستن گراف" : "Close graph"}>
             ×
           </button>
           <div class="global-graph-container" data-cfg={JSON.stringify(globalGraph)}></div>

@@ -1,6 +1,6 @@
 @use "./base.scss";
 
-// put your custom CSS here!
+html { inline-size: 100%; }
 
 @font-face {
   font-family: Estedad;
@@ -349,7 +349,14 @@ li.section-li > .section {
 .folder-directory { margin-block-start: .75rem; }
 .lesson-figure {
   margin: 1.4rem 0;
-  img { display: block; margin: 0 auto; max-inline-size: 100%; border-radius: .45rem; }
+  img {
+    display: block;
+    inline-size: min(100%, 28rem);
+    block-size: auto;
+    content-visibility: visible;
+    margin: 0 auto;
+    border-radius: .45rem;
+  }
   figcaption { margin-top: .5rem; font-size: .9rem; line-height: 1.8; color: var(--darkgray); text-align: center; }
 }
 .review-workbench {
