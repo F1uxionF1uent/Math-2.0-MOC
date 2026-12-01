@@ -1,5 +1,6 @@
 // Read the actual Pages artifact. The manifest, review inventory and build gate use the same traversal.
 import "./restore-v4-addresses.mjs"
+import { exportDocuments } from "./export-documents.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { createHash } from "node:crypto"
@@ -51,6 +52,7 @@ const text = (n) => {
 }
 const plain = n => text(n).replace(/\s+/g, " ").trim()
 const pathFor = slug => slug === "index" ? "./" : slug.endsWith("/index") ? slug.slice(0, -5) : slug
+for (const name of await exportDocuments({ build, repo, out, base, contents, pathFor })) outputs.add(name)
 function localLink(href, from) {
   if (!href) return
   const url = new URL(href, new URL(pathFor(from), base))
@@ -149,6 +151,12 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   const sourceText = source ? read(path.join(repo, "content", source.filePath)) : ""
   const nodes = [...walk(parse(read(path.join(out, file))))]
   if (source) {
+    const controls = nodes.filter(n => n.attrs?.some(a => a.name === "data-doc-tools"))
+    check(controls.length === 1, "Missing or duplicate page export: " + file)
+    for (const option of [...walk(controls[0])].filter(n => n.tagName === "option")) {
+      const target = localLink(attr(option, "value"), slug)?.target
+      check(target && outputs.has(target), "Missing export file: " + target)
+    }
     const sourcePath = "content/" + source.filePath
     const encodedPath = sourcePath.split("/").map(encodeURIComponent).join("/")
     const revision = process.env.GITHUB_SHA || "main"

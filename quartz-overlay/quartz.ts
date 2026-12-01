@@ -7,6 +7,7 @@ import Breadcrumbs from "./quartz/components/Breadcrumbs"
 import Footer from "./quartz/components/Footer"
 import FolderContent from "./quartz/components/pages/FolderContent"
 import FolderTitle from "./quartz/components/FolderTitle"
+import PageExport from "./quartz/components/PageExport"
 import Graph from "./quartz/components/Graph"
 import { AtlasContent } from "./quartz/plugins/transformers/atlasContent"
 import { PersianTypography } from "./quartz/plugins/transformers/persianTypography"
@@ -25,8 +26,8 @@ export const layout = await loadQuartzLayout({
     afterBody: [ReviewPanel],
     footer: [Footer({ links: { GitHub: "https://github.com/F1uxionF1uent/Math-2.0-MOC" } })],
   },
-  byPageType: { folder: { beforeBody: [Breadcrumbs({ showCurrentPage: false }), FolderTitle] }, content: {
-    beforeBody: [Breadcrumbs({ showCurrentPage: false }), ...base.beforeBody ?? [], ArticleNavigation("top"), CourseContext],
+  byPageType: { folder: { beforeBody: [Breadcrumbs({ showCurrentPage: false }), FolderTitle, PageExport] }, content: {
+    beforeBody: [Breadcrumbs({ showCurrentPage: false }), ...base.beforeBody ?? [], PageExport, ArticleNavigation("top"), CourseContext],
     afterBody: [ArticleNavigation("bottom"), ReviewPanel],
   } },
 })

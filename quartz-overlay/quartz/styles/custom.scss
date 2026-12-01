@@ -390,3 +390,28 @@ li.section-li > .section {
   font-size: .82rem;
 }
 .course-position + .article-neighbors { margin-block-start: .5rem; }
+
+.page-export {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: .5rem 1rem;
+  font-size: .9rem;
+
+  button, summary, select {
+    font: inherit; color: var(--dark); background: var(--light);
+    border: 1px solid var(--gray); cursor: pointer;
+  }
+  button, summary { box-sizing: border-box; min-height: 44px; padding: .55rem .85rem; }
+  button { border-radius: 0 .55rem .55rem 0; }
+  summary { border-inline-start: 0; border-radius: .55rem 0 0 .55rem; }
+  .export-options {
+    position: absolute; inset-inline-start: 0; z-index: 15; display: grid; gap: .75rem;
+    padding: 1rem; width: min(17rem, 100%); box-sizing: border-box;
+    background: var(--light); border: 1px solid var(--gray); border-radius: .55rem;
+  }
+  .export-clients { display: grid; gap: .75rem; padding-block-start: .5rem; border-block-start: 1px solid var(--gray); }
+  select { display: block; width: 100%; min-height: 44px; margin-block-start: .25rem; }
+  [role="status"] { padding-inline: .5rem; }
+}
