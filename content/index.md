@@ -22,26 +22,42 @@ description: "از خواندن یک ادعای ریاضی تا نوشتن بر�
 
 ## درس را از روی شکل پیدا کن
 
-![برابری n با خودش در برابر ادعای مربوط به شمار خانه‌ها](./illustrations/specification-mismatch.svg "پیش از خواندن برهان، دو طرف تساویِ بررسی‌شده را با ادعای روی کاغذ تطبیق بده.")
+<div class="visual-cards">
+
+<figure class="lesson-figure"><img src="./illustrations/specification-mismatch.svg" alt="برابری n با خودش در برابر ادعای مربوط به شمار خانه‌ها" loading="lazy"><figcaption>
 
 [[06 - ممیزی مشخصات صوری (Formal Specification Auditing)#lesson-figure|آیا فرمول صوری همان چیزی را می‌گوید که می‌خواستیم؟]]
 
-![دو چیدمان متفاوت از همان شانزده مهره](./illustrations/cardinality-rearrangement.svg "با دنبال‌کردن هر مهره می‌توان تعداد را مستقل از شکل مقایسه کرد.")
+</figcaption></figure>
+
+<figure class="lesson-figure"><img src="./illustrations/cardinality-rearrangement.svg" alt="دو چیدمان متفاوت از همان شانزده مهره" loading="lazy"><figcaption>
 
 [[06 - گذار از تعداد ملموس به مفهوم انتزاعی عدد#lesson-figure|آیا جابه‌جایی مهره‌ها تعداد را عوض می‌کند؟]]
 
-![مربع اولیه و دو نوار مجاور برای گذر از ضلع n به ضلع n+1](./illustrations/induction-border.svg "در گام استقرا ضلع مربع دلخواه است. گوشه به ستون قرمز تعلق دارد.")
+</figcaption></figure>
+
+<figure class="lesson-figure"><img src="./illustrations/induction-border.svg" alt="مربع اولیه و دو نوار مجاور برای گذر از ضلع n به ضلع n+1" loading="lazy"><figcaption>
 
 [[02 - استقرای ریاضی (ساده و قوی) و اصل خوش‌ترتیبی#lesson-figure|فرض استقرا در کدام قسمت مربع به کار می‌رود؟]]
 
-![مربع با ضلع 3 و حاشیه‌های نیم‌واحدی که دو نوار و یک گوشه می‌سازند](./illustrations/area-increment.svg "گوشهٔ قرمز سهمِ مرتبهٔ دوم افزایش مساحت است.")
+</figcaption></figure>
+
+<figure class="lesson-figure"><img src="./illustrations/area-increment.svg" alt="مربع با ضلع 3 و حاشیه‌های نیم‌واحدی که دو نوار و یک گوشه می‌سازند" loading="lazy"><figcaption>
 
 [[02 - قوانین و تکنیک‌های مشتق‌گیری و قاعده زنجیره‌ای#lesson-figure|هنگام رشد ضلع، چه مساحتی در گوشه اضافه می‌شود؟]]
 
-![رشد سه مربع از چپ به راست با یک ردیف آبی و یک ستون قرمز](./illustrations/odd-square-growth.svg "ردیف و ستون را جدا بشمار تا خانهٔ گوشه دو بار شمرده نشود.")
+</figcaption></figure>
+
+<figure class="lesson-figure"><img src="./illustrations/odd-square-growth.svg" alt="رشد سه مربع از چپ به راست با یک ردیف آبی و یک ستون قرمز" loading="lazy"><figcaption>
 
 [[06 - نمادگذاری سیگما (∑)، پای (∏)، فاکتوریل و بسط دوجمله‌ای#lesson-figure|چرا حاشیهٔ مربع بعدی فرد است؟]]
 
-![جایگذاری 40 در چندجمله‌ای و تجزیهٔ خروجی 1681 به 41 در 41](./illustrations/counterexample-factor.svg "برای رد «برای همه»، یک ورودی با خروجی مرکب کافی است.")
+</figcaption></figure>
+
+<figure class="lesson-figure"><img src="./illustrations/counterexample-factor.svg" alt="جایگذاری 40 در چندجمله‌ای و تجزیهٔ خروجی 1681 به 41 در 41" loading="lazy"><figcaption>
 
 [[04 - سور عمومی (∀)، سور وجودی (∃) و ترتیب سورها#lesson-figure|چطور یک ورودی ادعای «برای همه» را رد می‌کند؟]]
+
+</figcaption></figure>
+
+</div>
