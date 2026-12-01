@@ -34,6 +34,7 @@ const PageExport: QuartzComponent = ({ fileData, cfg }) => {
     </div></details>
     <span role="status" aria-live="polite"></span>
     <button type="button" class="quote-action" data-notes-selection hidden>یادداشت روی عبارت</button>
+    <button type="button" data-notes-cancel-attach hidden>عبارت تازه را انتخاب کن · لغو اتصال</button>
     <dialog class="reader-notes" aria-labelledby="reader-notes-title">
       <header><h2 id="reader-notes-title">یادداشت‌های این صفحه</h2><button type="button" data-notes-close>بستن</button></header>
       <p>یادداشت‌ها در همین مرورگر ذخیره می‌شوند. برای نگه‌داشتن نسخه‌ای بیرون از مرورگر، بازخوردهای باز را کپی کن.</p>
@@ -44,7 +45,7 @@ const PageExport: QuartzComponent = ({ fileData, cfg }) => {
       </form>
       <p data-notes-hint>برای یادداشت تازه، عبارتی از متن درس را انتخاب کن.</p>
       <ul data-notes-list></ul>
-      <button type="button" data-notes-copy>کپی بازخوردهای باز</button>
+      <button type="button" data-notes-copy>کپی بازخوردهای انتخاب‌شده</button>
       <p role="status" aria-live="polite"></p>
     </dialog>
   </div>

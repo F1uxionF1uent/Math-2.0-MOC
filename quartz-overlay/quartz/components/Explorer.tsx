@@ -60,11 +60,21 @@ export default ((userOpts?: Partial<Options>) => {
   const opts: Options = { ...defaultOptions, ...userOpts }
   const { OverflowList, overflowListAfterDOMLoaded } = OverflowListFactory()
 
-  const Explorer: QuartzComponent = ({ cfg, displayClass }: QuartzComponentProps) => {
+  const Explorer: QuartzComponent = ({ cfg, displayClass, allFiles }: QuartzComponentProps) => {
     const id = `explorer-${numExplorers++}`
 
+    const searchTargets = [
+      { name: "سیگما", terms: ["سیگما", "sigma", "∑", "Σ", "σ", "\\sum"], file: "06 - نمادگذاری سیگما" },
+      { name: "استقرا", terms: ["استقرا", "استقرای ریاضی", "induction"], file: "02 - استقرای ریاضی" },
+    ].flatMap(({file, ...entry}) => {
+      const page = allFiles.find(f => f.relativePath?.split("/").at(-1)?.startsWith(file))
+      if (!page?.slug) return []
+      const base = new URL("https://" + cfg.baseUrl).pathname.replace(/\/$/, "")
+      return [{...entry, href: base + "/" + page.slug + "#" + (entry.name === "سیگما" ? "sigma-example" : "induction-example")}]
+    })
     return (
       <div
+        data-study-targets={JSON.stringify(searchTargets)}
         class={classNames(displayClass, "explorer")}
         data-behavior={opts.folderClickBehavior}
         data-collapsed={opts.folderDefaultState}

@@ -1,3 +1,4 @@
+import { setupLessonPractice } from "./lessonPractice"
 import { setupReaderNotes } from "./readerNotes"
 
 function setupPageExports() {
@@ -16,6 +17,7 @@ function setupPageExports() {
       download.download = box.dataset.name + "." + select.selectedOptions[0].dataset.ext
       status.textContent = ""
     }
+    setupLessonPractice(events.signal)
     setupReaderNotes(box, events.signal)
     update()
     select.addEventListener("change", update, options)

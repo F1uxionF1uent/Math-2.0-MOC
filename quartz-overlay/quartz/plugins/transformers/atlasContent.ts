@@ -78,6 +78,28 @@ export const AtlasContent: QuartzTransformerPlugin = () => ({
         node.children.push({ type: "element", tagName: "figcaption", properties: {},
           children: [{ type: "text", value: caption }] })
       })
+      if (file.data.slug === "index") {
+        const index = tree.children.findIndex(n => n.type === "element" && n.tagName === "h2" && toString(n).includes("درس را از روی شکل پیدا کن"))
+        if (index >= 0) {
+          const cards: Element = { type: "element", tagName: "div", properties: { className: ["visual-cards"] }, children: [] }
+          const body = tree.children.slice(index + 1).filter((n): n is Element => n.type === "element")
+          for (let j = 0; j < body.length; j += 2) {
+            const figure = body[j], link = body[j + 1]?.children.find(n => n.type === "element" && n.tagName === "a")
+            const caption = figure.children.find((n): n is Element => n.type === "element" && n.tagName === "figcaption")
+            if (!caption || !link) break
+            caption.children = [link]
+            cards.children.push(figure)
+          }
+          if (cards.children.length && cards.children.length * 2 === body.length) tree.children.splice(index + 1, Infinity, cards)
+        }
+      } else {
+        let count = 0
+        visit(tree, "element", node => {
+          if (node.tagName !== "figure" || !String(node.properties.className).includes("lesson-figure")) return
+          const caption = node.children.find((n): n is Element => n.type === "element" && n.tagName === "figcaption")
+          if (caption && count++ === 0) caption.properties.id = "lesson-figure"
+        })
+      }
       if (meta?.layout === "course-map") foldMap(tree)
       let block = 0
       visit(tree, "element", node => {

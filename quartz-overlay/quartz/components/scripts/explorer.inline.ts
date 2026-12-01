@@ -282,6 +282,7 @@ document.addEventListener("prenav", async () => {
 
 document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   const currentSlug = e.detail.url
+  setupStudySearch()
   await setupExplorer(currentSlug)
 
   // if mobile hamburger is visible, collapse by default
@@ -313,4 +314,37 @@ window.addEventListener("resize", function () {
 
 function setFolderState(folderElement: HTMLElement, collapsed: boolean) {
   return collapsed ? folderElement.classList.remove("open") : folderElement.classList.add("open")
+}
+
+function setupStudySearch() {
+  const entries: {name: string; terms: string[]; href: string}[] = JSON.parse(document.querySelector<HTMLElement>("[data-study-targets]")?.dataset.studyTargets ?? "[]")
+  for (const input of document.querySelectorAll<HTMLInputElement>(".search-container input")) {
+    const space = input.closest(".search-space")
+    if (!space) continue
+    const shortcuts = document.createElement("nav")
+    shortcuts.className = "study-shortcuts"
+    shortcuts.setAttribute("aria-label", "یافتن درس با نام یا نماد")
+    const row = [...space.children].find(el => el.contains(input))
+    row?.after(shortcuts)
+    function update() {
+      const term = input.value.trim().toLowerCase()
+      shortcuts.replaceChildren()
+      for (const entry of entries) {
+        if (term && !entry.terms.some(alias => alias.toLowerCase().startsWith(term))) continue
+        const link = document.createElement("a")
+        link.href = entry.href
+        link.textContent = entry.name === "سیگما" ? "∑ · سیگما · اولین مثال" : "استقرا · گام برهان"
+        shortcuts.append(link)
+      }
+      shortcuts.hidden = !shortcuts.childElementCount
+    }
+    update()
+    input.addEventListener("input", update)
+    input.addEventListener("focus", update)
+    window.addCleanup(() => {
+      input.removeEventListener("input", update)
+      input.removeEventListener("focus", update)
+      shortcuts.remove()
+    })
+  }
 }

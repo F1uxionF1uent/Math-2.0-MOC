@@ -441,3 +441,35 @@ li.section-li > .section {
 
 ::highlight(reader-passages) { background-color: #9bd0ff; color: #101824; }
 .reader-notes li button + button { margin-inline-start: .4rem; }
+
+.learning-practice {
+  max-inline-size: 35rem; margin-block: 1rem; padding: 1rem;
+  border: 1px solid var(--lightgray); border-radius: .6rem;
+  [hidden], &[hidden] { display: none !important; }
+  label { display: block; margin-block: .5rem; }
+  button, select, input, textarea {
+    font: inherit; color: var(--dark); background: var(--light); border: 1px solid var(--gray);
+    border-radius: .4rem; box-sizing: border-box; min-height: 44px; padding: .3rem .65rem;
+  }
+  button { cursor: pointer; margin: .15rem; }
+  [aria-pressed="true"] { border-color: var(--secondary); box-shadow: inset 0 -2px var(--secondary); }
+  textarea { display: block; width: 100%; }
+  input { width: 6rem; }
+  select, input { font-family: KaTeX_Main, serif; }
+  [data-cell-board] { display: grid; grid-template-columns: repeat(var(--side), 1fr); gap: .28rem; width: min(11rem, 100%); margin: 1rem auto; }
+  [data-cell-board] i { aspect-ratio: 1; border: 1px solid var(--gray); }
+  [data-cell-board] .old { border: 2px solid var(--dark); }
+  [data-cell-board] .new { border-style: dashed; }
+  [data-cell-board] .row { border: 3px solid #459fc7; }
+  [data-cell-board] .column { border: 3px double #d86c78; }
+  [data-cell-board] .corner { outline: 2px dotted var(--dark); outline-offset: .08rem; }
+}
+.visual-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%),1fr)); gap: 1rem; }
+.visual-cards figure { position: relative; margin: 0; padding: .55rem; border: 1px solid var(--lightgray); border-radius: .55rem; }
+.visual-cards img { width: 100%; aspect-ratio: 2 / 1; object-fit: contain; background: #000; margin: 0; }
+.visual-cards a::after { content: ""; position: absolute; inset: 0; }
+.study-shortcuts { display: flex; flex-wrap: wrap; gap: .6rem; padding: .5rem; background: var(--light); }
+.study-shortcuts[hidden] { display: none; }
+.study-shortcuts a { padding: .4rem; }
+button[data-notes-cancel-attach] { position: fixed; inset-block-end: 5rem; inset-inline-end: 1rem; z-index: 22; }
+.reader-notes li label { display: block; padding-block: .4rem; }

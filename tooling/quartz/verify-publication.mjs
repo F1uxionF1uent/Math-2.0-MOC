@@ -170,6 +170,11 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
     sourceMirror.push({ sourcePath, sourceUrl, pageUrl: new URL(pathFor(slug), base).href,
       sha256: digest(sourceText) })
   }
+  if (source && file === "index.html") {
+    const gallery = lookup(nodes, "visual-cards")
+    check(gallery && [...walk(gallery)].filter(n => n.tagName === "figure").length >= 6, "Missing visual lesson index")
+    check(gallery && [...walk(gallery)].filter(n => n.tagName === "a").every(n => attr(n, "href").endsWith("#lesson-figure")), "Visual index must link to the illustrated paragraphs")
+  }
   const canonical = nodes.find(n => n.tagName === "link" && attr(n, "rel") === "canonical")
   const redirect = nodes.some(n => n.tagName === "meta" && attr(n, "http-equiv").toLowerCase() === "refresh")
   const head = nodes.filter(n => n.tagName === "h1")
@@ -337,3 +342,8 @@ writeJSON("source-mirror.json", { revision: process.env.GITHUB_SHA || null,
 writeJSON("review-index.json", { pages: entries, groups: [...groups.values()], criteria })
 console.log(JSON.stringify({ html: entries.length, course: course.length, roles: Object.fromEntries(
   [...new Set(entries.map(e => e.role))].map(r => [r, entries.filter(e => e.role === r).length])), ...counts }, null, 2))
+
+if (process.env.GITHUB_ACTIONS === "true") {
+  const { checkLearning } = await import("./check-learning.mjs")
+  await checkLearning(out, contents)
+}
