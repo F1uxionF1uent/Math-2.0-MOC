@@ -6,7 +6,7 @@ export default ((opts?: { links: Record<string, string> }) => {
   const Footer: QuartzComponent = ({ fileData, cfg }) => {
     const id = createHash("sha256").update(fileData.slug ?? "index").digest("hex").slice(0, 16)
     const root = new URL("https://" + cfg.baseUrl).pathname.replace(/\/$/, "")
-    const sourcePath = fileData.relativePath
+    const sourcePath = fileData.filePath && fileData.relativePath
     const revision = process.env.GITHUB_SHA || "main"
     const repository = opts?.links.GitHub
     const sourceUrl = repository && sourcePath

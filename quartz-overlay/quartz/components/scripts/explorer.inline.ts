@@ -1,7 +1,7 @@
 import { navigationLabel } from "../../util/navigationLabel"
 import { FileTrieNode } from "../../util/fileTrie"
 import { FullSlug, resolveRelative, simplifySlug } from "../../util/path"
-import { ContentDetails } from "../../plugins/emitters/contentIndex"
+import { ContentDetails } from "../../plugins/types"
 
 type MaybeHTMLElement = HTMLElement | undefined
 
@@ -184,7 +184,7 @@ async function setupExplorer(currentSlug: FullSlug) {
     const storageTree = localStorage.getItem("fileTree")
     const serializedExplorerState = storageTree && opts.useSavedState ? JSON.parse(storageTree) : []
     const oldIndex = new Map<string, boolean>(
-      serializedExplorerState.map((entry: FolderState) => [entry.path, entry.collapsed]),
+      serializedExplorerState.map((entry: FolderState) => [entry.path.toLowerCase(), entry.collapsed]),
     )
 
     const data = await fetchData

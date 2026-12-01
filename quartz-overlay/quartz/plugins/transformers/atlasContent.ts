@@ -1,7 +1,10 @@
 import { Element, Root, RootContent } from "hast"
 import type { Root as MdRoot } from "mdast"
 import path from "node:path"
-import { toString } from "hast-util-to-string"
+function toString(node: RootContent): string {
+  if (node.type === "text") return node.value
+  return "children" in node ? node.children.map(toString).join("") : ""
+}
 import { visit } from "unist-util-visit"
 import { navigationLabel } from "../../util/navigationLabel"
 import { QuartzTransformerPlugin } from "../types"

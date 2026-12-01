@@ -1,4 +1,5 @@
 // Read the actual Pages artifact. The manifest, review inventory and build gate use the same traversal.
+import "./restore-v4-addresses.mjs"
 import fs from "node:fs"
 import path from "node:path"
 import { createHash } from "node:crypto"
@@ -20,10 +21,12 @@ function files(dir, relative = "") {
     return f.isDirectory() ? files(dir, name) : [name]
   }).sort()
 }
-const contents = JSON.parse(read(path.join(out, "static/contentIndex.json")))
+const searchIndex = JSON.parse(read(path.join(out, "static/contentIndex.json")))
 const outputs = new Set(files(out))
 outputs.add("static/source-mirror.json")
 const sources = files(path.join(repo, "content")).filter(p => p.endsWith(".md"))
+const sourceSet = new Set(sources)
+const contents = Object.fromEntries(Object.entries(searchIndex).filter(([, p]) => sourceSet.has(p.filePath)))
 const sourceNames = new Map(Object.entries(contents).map(([slug, p]) => [path.basename(p.filePath, ".md"), slug]))
 const templates = files(path.join(repo, "quartz-overlay")).filter(f => /\.(ts|tsx|scss)$/.test(f))
 const templateRevision = digest(templates.map(f => digest(fs.readFileSync(path.join(repo, "quartz-overlay", f)))).join(""))
@@ -61,6 +64,7 @@ function localLink(href, from) {
 }
 
 const criteria = {
+  documentation: ["پیوند منبع و محتوای سند را با نسخهٔ منتشرشده تطبیق بده."],
   home: ["از معرفی Math 2.0 یک مثال مشخص برای گذار از ادعا به برهان بیرون بکش.", "مسیر شروع از صفر، نقشه و پروژه را روی موبایل پیدا کن.", "ببین پیوند هر مسیر تو را به کاری که وعده داده می‌رساند."],
   map: ["شاخه‌ای را در همان صفحه باز کن و درس ورودی‌اش را پیدا کن.", "ترتیب ترم‌ها و خروجی هر ترم را با برنامهٔ پروژه‌ها مقایسه کن.", "پیوندهای مرجع و یکی از درس‌های انتهای نقشه را باز کن."],
   reference: ["یک پرسش واقعی از این مرجع بپرس و محل پاسخ را پیدا کن.", "سطرهای جدول، نمودار یا فهرست را با موضوع صفحه تطبیق بده.", "از پاسخ به درس یا منبع مرتبط برو و راه بازگشت را بیازما."],
@@ -170,7 +174,7 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   else if (slug.startsWith("طراحی-و-توسعه/")) { role = id = "documentation" }
   else if (slug === "index") { role = id = "home" }
   else {
-    id = slug.split("---", 1)[0]
+    id = slug.split("---", 1)[0].toUpperCase()
     role = id === "00" ? (sourceText.includes("layout: course-map") ? "map" : "reference") :
       sourceText.includes('type: "entry-gate"') ? "gate" : "lesson"
   }
@@ -207,8 +211,8 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   let blocks = []
   if (redirect) {
     const to = localLink(attr(canonical, "href"), slug)?.target
-    check(to && contents[to.slice(0, -5)], "Redirect without a canonical article: " + file)
-    blocks = [["انتقال به درس", "", "", contents[to?.slice(0, -5)]?.title ?? ""]]
+    check(to && searchIndex[to.slice(0, -5)], "Redirect without a canonical article: " + file)
+    blocks = [["انتقال به درس", "", "", searchIndex[to?.slice(0, -5)]?.title ?? ""]]
   } else {
     check(head.length === 1 && title, "Expected one visible page title: " + file)
     const rtl = nodes.find(n => n.tagName === "html")
@@ -236,7 +240,7 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
       }
       if (role === "map") {
         const mapped = new Set([...walk(article)].filter(n => n.tagName === "a").map(n => localLink(attr(n, "href"), slug)?.target))
-        for (const s of Object.keys(contents).filter(s => /^\d{2}B?---/.test(s) && s !== slug)) {
+        for (const s of Object.keys(contents).filter(s => /^\d{2}B?---/i.test(s) && s !== slug)) {
           check(mapped.has(s + ".html"), "Missing curriculum entry in master map: " + s)
         }
       }
@@ -244,7 +248,7 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
     } else if (role === "folder") {
       const rows = [...walk(lookup(nodes, "folder-directory"))].filter(n => has(n, "directory-link"))
       blocks = rows.map(n => [n.tagName === "summary" ? "زیرپوشه" : "مدخل فهرست", "", "", plain(n)])
-      if (slug.split("/").length === 2) sectionCounts.set(slug.split("---", 1)[0], title)
+      if (slug.split("/").length === 2) sectionCounts.set(slug.split("---", 1)[0].toUpperCase(), title)
     } else if (role === "tag") {
       const rows = nodes.filter(n => n.tagName === "h2" || n.tagName === "h3")
       blocks = rows.map(n => ["مدخل برچسب", "", attr(n, "id"), plain(n)])
@@ -264,6 +268,12 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   const revision = digest(JSON.stringify([templateRevision, role, criteria[role], title, ordinal, sourceText, blocks, pageLinks, assets])).slice(0, 20)
   const entry = { id: digest(slug).slice(0, 16), path: role === "error" ? "404.html" : pathFor(slug),
     title: redirect ? "نشانی پیشین · " + path.basename(slug).replaceAll("-", " ") : title, group: id, role, revision, ordinal }
+  // Carry forward locally saved review notes for source pages whose casing changed.
+  if (source) {
+    const oldSlug = source.filePath.replace(/\.md$/, "").replace(/\s/g, "-")
+      .replaceAll("&", "-and-").replaceAll("%", "-percent").replace(/[?#]/g, "")
+    if (oldSlug !== slug) entry.previousId = digest(oldSlug).slice(0, 16)
+  }
   entries.push(entry)
   if (!inventory.has(id)) inventory.set(id, {})
   inventory.get(id)[entry.id] = blocks

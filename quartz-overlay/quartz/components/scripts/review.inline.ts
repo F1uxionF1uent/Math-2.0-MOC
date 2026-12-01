@@ -1,5 +1,6 @@
 interface Entry {
   id: string
+  previousId?: string
   path: string
   title: string
   revision: string
@@ -49,7 +50,7 @@ async function setupReview() {
   function read(entry: Entry): RecordState {
     let old = memory.get(entry.id)
     try {
-      const value = localStorage.getItem(prefix + entry.id)
+      const value = localStorage.getItem(prefix + entry.id) ?? (entry.previousId && localStorage.getItem(prefix + entry.previousId))
       if (value) old = JSON.parse(value)
     } catch { persistent = false }
     if (old?.revision === entry.revision && Array.isArray(old.checks)) return old
