@@ -2,7 +2,7 @@ type Passage = { quote: string; anchor: string; offset?: number }
 type ReaderNote = Passage & { id: string; note: string; resolved: boolean }
 
 export function setupReaderNotes(box: HTMLElement, signal: AbortSignal) {
-  const article = document.querySelector(".center > article")
+  const article = document.querySelector(".center > article, .center > .folder-directory article")
   if (!article) return
   const options = { signal }
   const dialog = box.querySelector("dialog")!
