@@ -107,7 +107,7 @@ function inspectArticle(article) {
     if (/^h[1-6]$/.test(tag) || tag === "summary") {
       section = plain(n); anchor = attr(n, "id") || (tag === "summary" ? attr(n.parentNode, "id") : "")
       rows.push(["عنوان", section, anchor, section])
-    } else if (tag === "figure") {
+    } else if (tag === "figure" && [...walk(n)].some(e => e.tagName === "img")) {
       const elements = [...walk(n)]
       const img = elements.find(e => e.tagName === "img")
       const caption = plain(elements.find(e => e.tagName === "figcaption"))
@@ -239,7 +239,10 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
       blocks = [...inspectArticle(article), ["دفتر بازبینی", "", "", "پیشرفت، انتخاب صفحه، اجزای صفحه و ثبت نتیجه"]]
     } else { blocks = [["بازیابی مسیر", "", "", "بازگشت از صفحهٔ پیدا‌نشده به خانه"]] }
   }
-  check(blocks.length, "No inspectable content: " + file)
+  check(blocks.length && blocks.every(row => row[3].replace(/[\s·]/g, "")), "Empty review inventory item: " + file)
+  for (const row of blocks) {
+    if (row[2]) check(anchors.get(file).has(row[2]), "Inventory link has no target: " + file + "#" + row[2])
+  }
   const assets = nodes.filter(n => n.tagName === "img").map(n => localLink(attr(n, "src"), slug)?.target)
     .filter(f => f && outputs.has(f)).map(f => digest(fs.readFileSync(path.join(out, f))))
   const revision = digest(JSON.stringify([templateRevision, role, criteria[role], title, ordinal, sourceText, blocks, pageLinks, assets])).slice(0, 20)
