@@ -153,6 +153,9 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
   if (source) {
     const controls = nodes.filter(n => n.attrs?.some(a => a.name === "data-doc-tools"))
     check(controls.length === 1, "Missing or duplicate page export: " + file)
+    const noteKey = attr(controls[0], "data-notes-key")
+    check(noteKey === digest(slug).slice(0, 16), "Wrong annotation storage key: " + file)
+    check([...walk(controls[0])].some(n => n.tagName === "dialog"), "Missing annotation dialog: " + file)
     for (const option of [...walk(controls[0])].filter(n => n.tagName === "option")) {
       const target = localLink(attr(option, "value"), slug)?.target
       check(target && outputs.has(target), "Missing export file: " + target)
@@ -161,6 +164,7 @@ for (const file of [...outputs].filter(f => f.endsWith(".html"))) {
     const encodedPath = sourcePath.split("/").map(encodeURIComponent).join("/")
     const revision = process.env.GITHUB_SHA || "main"
     const sourceUrl = `https://github.com/F1uxionF1uent/Math-2.0-MOC/blob/${revision}/${encodedPath}`
+    check(nodes.some(n => n.tagName === "a" && attr(n, "href") === sourceUrl.replace("/blob/", "/commits/")), "Missing source history: " + file)
     const link = nodes.find(n => has(n, "page-source"))
     check(link && attr(link, "href") === sourceUrl, "Invalid source link: " + file)
     sourceMirror.push({ sourcePath, sourceUrl, pageUrl: new URL(pathFor(slug), base).href,

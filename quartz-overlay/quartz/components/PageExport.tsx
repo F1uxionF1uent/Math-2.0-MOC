@@ -11,7 +11,7 @@ const PageExport: QuartzComponent = ({ fileData, cfg }) => {
   const html = root + "/" + fileData.slug.split("/").map(encodeURIComponent).join("/") + ".html"
   const contextUrl = new URL(prefix + ".llm.txt", "https://" + cfg.baseUrl).href
   const prompt = encodeURIComponent("این صفحهٔ ویکی را بخوان و بر اساس آن به پرسش‌های من پاسخ بده. " + contextUrl)
-  return <div class="page-export" data-doc-tools data-name={fileData.relativePath.split("/").pop()?.replace(/\.md$/, "")}>
+  return <div class="page-export" data-doc-tools data-notes-key={id} data-notes-source={"content/" + fileData.relativePath} data-name={fileData.relativePath.split("/").pop()?.replace(/\.md$/, "")}>
     <button type="button" data-doc-copy aria-label="کپی قالب انتخاب‌شده">کپی</button>
     <details><summary>استخراج</summary><div class="export-options">
       <label>قالب خروجی<select data-doc-format>
@@ -26,12 +26,27 @@ const PageExport: QuartzComponent = ({ fileData, cfg }) => {
       <a data-router-ignore data-doc-view href={prefix + ".md"} target="_blank" rel="noopener">باز کردن خروجی</a>
       <a data-router-ignore href={root + "/llms.txt"} target="_blank" rel="noopener">نمایهٔ ویکی برای مدل‌ها</a>
       <a data-router-ignore href={root + "/llms-full.txt"} target="_blank" rel="noopener">متن کامل ویکی برای مدل‌ها</a>
+      <button type="button" data-notes-open>یادداشت‌های این صفحه</button>
       <div class="export-clients">
         <a data-router-ignore href={"https://claude.ai/new?q=" + prompt} target="_blank" rel="noopener noreferrer">باز کردن در Claude</a>
         <a data-router-ignore href={"https://chatgpt.com/?q=" + prompt} target="_blank" rel="noopener noreferrer">باز کردن در ChatGPT</a>
       </div>
     </div></details>
     <span role="status" aria-live="polite"></span>
+    <button type="button" class="quote-action" data-notes-selection hidden>یادداشت روی عبارت</button>
+    <dialog class="reader-notes" aria-labelledby="reader-notes-title">
+      <header><h2 id="reader-notes-title">یادداشت‌های این صفحه</h2><button type="button" data-notes-close>بستن</button></header>
+      <p>یادداشت‌ها در همین مرورگر ذخیره می‌شوند. برای نگه‌داشتن نسخه‌ای بیرون از مرورگر، بازخوردهای باز را کپی کن.</p>
+      <form data-notes-form hidden>
+        <blockquote data-notes-quote dir="auto"></blockquote>
+        <label>یادداشت تو<textarea rows={3} required dir="auto"></textarea></label>
+        <button type="submit">ذخیرهٔ یادداشت</button>
+      </form>
+      <p data-notes-hint>برای یادداشت تازه، عبارتی از متن درس را انتخاب کن.</p>
+      <ul data-notes-list></ul>
+      <button type="button" data-notes-copy>کپی بازخوردهای باز</button>
+      <p role="status" aria-live="polite"></p>
+    </dialog>
   </div>
 }
 PageExport.afterDOMLoaded = script

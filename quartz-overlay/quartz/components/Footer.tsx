@@ -15,6 +15,7 @@ export default ((opts?: { links: Record<string, string> }) => {
     return <footer><ul>
       <li><a class="internal" href={root + "/review?step=" + id}>بازبینی این صفحه</a></li>
       {sourceUrl && <li><a class="page-source" href={sourceUrl}>منبع این صفحه در GitHub</a></li>}
+      {sourceUrl && <li><a href={sourceUrl.replace("/blob/", "/commits/")}>تاریخچهٔ این سند</a></li>}
       {Object.entries(opts?.links ?? {}).map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}
     </ul></footer>
   }
