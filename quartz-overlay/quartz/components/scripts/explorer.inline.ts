@@ -81,7 +81,7 @@ function setNavigationTitle(element: HTMLElement, name: string) {
   const text = document.createElement("bdi")
   text.textContent = label.primary
   element.append(text)
-  element.title = name
+  element.title = label.fullTitle
 }
 
 function createFileNode(currentSlug: FullSlug, node: FileTrieNode): HTMLLIElement {
